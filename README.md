@@ -48,6 +48,12 @@ FastAPI Backend (Auth, Validation, Scheduling Engine, REST APIs)
         └──► LangSmith (traceable graph/agent/RAG runs & tags)
 ```
 
+For full architecture diagrams, API/webhook contracts, failure handling, and security design, see:
+- [Architecture & Integration Design](docs/architecture-integration-design.md)
+- [LangGraph Agent Workflow Diagram (SVG)](docs/agent-workflow.svg) · [Mermaid](docs/agent-workflow.mmd)
+- [System Integration Architecture Diagram (SVG)](docs/integration-architecture.svg) · [Mermaid](docs/integration-architecture.mmd)
+- [Final Submission & QA Report](docs/SUBMISSION_REPORT.md)
+
 ---
 
 ## 4. Technology Stack

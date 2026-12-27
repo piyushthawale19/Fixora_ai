@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" fill="none">
+  <rect width="1060" height="470" fill="#F7F9FC"/>
+  <text x="530" y="28" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#172B4D">Fixora — System &amp; Integration Architecture</text>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+
+  <!-- 1. Existing Booking Platform (Planned Sync) -->
+  <rect x="24" y="52" width="205" height="82" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="126" y="78" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#172B4D">Existing Booking Platform</text>
+  <text x="126" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">Planned External CRM Sync</text>
+  <text x="126" y="114" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">Visits · Customers · Techs</text>
+
+  <!-- 2. Next.js Admin Frontend -->
+  <rect x="24" y="175" width="205" height="96" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="126" y="202" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#172B4D">Fixora Frontend (Next.js 15)</text>
+  <text x="126" y="221" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#2563EB">Dashboard · Call Simulator · Schedule</text>
+  <text x="126" y="238" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569">Waitlist · LangSmith Trace Center</text>
+  <text x="126" y="255" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">Same-Origin /api/v1 Cookie Proxy</text>
+
+  <!-- 3. Telephony Simulator / Planned Webhooks -->
+  <rect x="24" y="315" width="205" height="96" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="126" y="342" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#172B4D">Telephony Layer</text>
+  <text x="126" y="361" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#0F766E">Implemented: Call Simulator API</text>
+  <text x="126" y="378" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">Planned: Twilio / Exotel Webhooks</text>
+  <text x="126" y="395" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">(HMAC Signature + Idempotency)</text>
+
+  <!-- 4. FastAPI Backend -->
+  <rect x="290" y="150" width="225" height="150" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="402" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#172B4D">FastAPI Backend (/api/v1/*)</text>
+  <text x="402" y="200" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569">JWT HttpOnly Auth + bcrypt + Blocklist</text>
+  <text x="402" y="218" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569">Sliding-Window Auth Rate Limiter</text>
+  <text x="402" y="236" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569">Transactional Slot &amp; Waitlist Engine</text>
+  <text x="402" y="254" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569">Observability &amp; Trace Test Service</text>
+  <text x="402" y="274" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#2563EB">Pydantic v2 Request Validation</text>
+
+  <!-- 5. LangGraph StateGraph -->
+  <rect x="575" y="52" width="235" height="152" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="692" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#172B4D">LangGraph StateGraph</text>
+  <rect x="595" y="90" width="195" height="24" rx="4" fill="#FFFFFF" stroke="#BFDBFE"/>
+  <text x="692" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#172B4D">1. Calling Agent (DTMF / DNC)</text>
+  <rect x="595" y="122" width="195" height="24" rx="4" fill="#FFFFFF" stroke="#BFDBFE"/>
+  <text x="692" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#172B4D">2. Detail Agent (EN / HI JSON)</text>
+  <rect x="595" y="154" width="195" height="24" rx="4" fill="#FFFFFF" stroke="#BFDBFE"/>
+  <text x="692" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#172B4D">3. Decision Agent + HITL</text>
+
+  <!-- 6. LangChain RAG -->
+  <rect x="575" y="226" width="235" height="82" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="692" y="252" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#172B4D">LangChain RAG Pipeline</text>
+  <text x="692" y="270" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569">FixoraKnowledgeRetriever</text>
+  <text x="692" y="287" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#B45309">Unknown Exact Cost → Human Handoff</text>
+
+  <!-- 7. LangSmith Cloud -->
+  <rect x="575" y="330" width="235" height="82" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="692" y="356" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#172B4D">LangSmith Cloud Observability</text>
+  <text x="692" y="374" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569">aws.api.smith.langchain.com</text>
+  <text x="692" y="391" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#0F766E">Project: fixora-repair-ops</text>
+
+  <!-- 8. PostgreSQL -->
+  <rect x="865" y="52" width="172" height="108" rx="8" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="951" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0F766E">PostgreSQL (ACID)</text>
+  <text x="951" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#172B4D">users · customers · techs</text>
+  <text x="951" y="111" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#172B4D">visits · waiting_list</text>
+  <text x="951" y="127" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#0F766E">UNIQUE(tech, date, slot)</text>
+  <text x="951" y="143" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569">langsmith_trace_records</text>
+
+  <!-- 9. MongoDB -->
+  <rect x="865" y="182" width="172" height="108" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="951" y="206" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#172B4D">MongoDB (fixora_ai)</text>
+  <text x="951" y="226" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569">call_transcripts</text>
+  <text x="951" y="244" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569">extracted_customer_details</text>
+  <text x="951" y="262" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569">agent_decision_logs</text>
+
+  <!-- 10. Human Handoff Queue -->
+  <rect x="865" y="315" width="172" height="96" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.5"/>
+  <text x="951" y="341" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#B91C1C">Human Handoff Queue</text>
+  <text x="951" y="360" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#172B4D">Urgent Safety · Unclear</text>
+  <text x="951" y="377" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#172B4D">Unknown Repair Cost</text>
+  <text x="951" y="394" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#B91C1C">LangGraph Resume API</text>
+
+  <!-- Connections -->
+  <line x1="229" y1="93" x2="290" y2="180" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <line x1="229" y1="223" x2="290" y2="223" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="229" y1="363" x2="290" y2="265" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <line x1="515" y1="190" x2="575" y2="128" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="515" y1="245" x2="575" y2="267" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="692" y1="204" x2="692" y2="226" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="692" y1="308" x2="692" y2="330" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <line x1="810" y1="106" x2="865" y2="106" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="810" y1="150" x2="865" y2="230" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="810" y1="175" x2="865" y2="355" stroke="#B91C1C" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+</svg>
+

@@ -1,0 +1,51 @@
+flowchart LR
+    subgraph ClientLayer["Frontend Layer (Next.js 15 App Router)"]
+        UI["Fixora Dashboard & Call Simulator"]
+        TraceUI["LangSmith Trace Center"]
+    end
+
+    subgraph ExternalLayer["External & Simulated Integrations"]
+        BookingSys["Existing Booking Platform (Proposed Sync API)"]
+        SimPhone["Simulated IVR / DTMF (Implemented)"]
+        RealTel["Twilio / Exotel Webhooks (Planned: HMAC + Idempotency)"]
+    end
+
+    subgraph BackendLayer["Backend Layer (FastAPI + Auth)"]
+        Auth["JWT HttpOnly Cookie + bcrypt + Rate Limiter"]
+        API["REST APIs (/api/v1/*)"]
+        Sched["Transactional Scheduling & Waitlist Engine"]
+    end
+
+    subgraph AILayer["AI & Observability Layer"]
+        LG["LangGraph StateGraph (MemorySaver HITL)"]
+        Calling["Calling Agent"]
+        Detail["Detail Agent (EN/HI)"]
+        Decision["Decision Agent"]
+        RAG["LangChain RAG (BaseRetriever)"]
+        LS["LangSmith Tracing (aws.api.smith.langchain.com)"]
+    end
+
+    subgraph DataLayer["Database Layer"]
+        PG["PostgreSQL (ACID Operational Tables + UNIQUE Slot Lock)"]
+        Mongo["MongoDB (call_transcripts, extracted_customer_details, agent_decision_logs)"]
+    end
+
+    UI -->|"Same-Origin /api/v1 Proxy"| Auth
+    TraceUI -->|"JWT Cookie"| Auth
+    Auth --> API
+    SimPhone -->|"POST /api/v1/calls/simulate"| API
+    BookingSys -.->|"Planned Booking Sync"| API
+    RealTel -.->|"Planned Webhooks"| API
+
+    API --> Sched
+    API --> LG
+    LG --> Calling
+    LG --> Detail
+    LG --> RAG
+    LG --> Decision
+    LG -->|"Traceable Runs & Share Links"| LS
+
+    Sched -->|"SELECT FOR UPDATE + UNIQUE(tech, date, slot)"| PG
+    LG -->|"Visits, Handoffs, Trace Records"| PG
+    LG -->|"Transcripts, Extracted JSON, Decision Logs"| Mongo
+

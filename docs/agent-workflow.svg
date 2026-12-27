@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" fill="none">
+  <rect width="1100" height="680" fill="#F7F9FC"/>
+  <text x="550" y="34" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#172B4D">Fixora — LangGraph Multi-Agent Workflow</text>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+
+  <!-- Row 1: START -> Load Booking -> Calling Agent -> Save Response -> Route -->
+  <rect x="40" y="65" width="90" height="42" rx="21" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="85" y="91" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#172B4D">START</text>
+
+  <rect x="165" y="60" width="170" height="52" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="250" y="83" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#172B4D">Load Booking</text>
+  <text x="250" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">Visit, Customer, Slot</text>
+
+  <rect x="370" y="60" width="190" height="52" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="465" y="83" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#172B4D">Calling Agent</text>
+  <text x="465" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569">DTMF 1/2/3/7, DNC, Override</text>
+
+  <rect x="595" y="60" width="175" height="52" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="682" y="83" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#172B4D">Save Call Response</text>
+  <text x="682" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">Increment call_attempts</text>
+
+  <rect x="810" y="60" width="240" height="52" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="930" y="83" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#172B4D">Conditional Routing</text>
+  <text x="930" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#B45309">route_after_call</text>
+
+  <line x1="130" y1="86" x2="165" y2="86" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="335" y1="86" x2="370" y2="86" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="560" y1="86" x2="595" y2="86" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="770" y1="86" x2="810" y2="86" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Left Branch: Non-Detail outcomes -->
+  <rect x="650" y="175" width="400" height="145" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="850" y="198" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#172B4D">Non-Detail &amp; Cancel Branches</text>
+  <text x="670" y="224" font-family="Inter, sans-serif" font-size="11" fill="#475569">• No Answer → Save no_answer (preserve original slot)</text>
+  <text x="670" y="248" font-family="Inter, sans-serif" font-size="11" fill="#475569">• Invalid Key (7) → Save wrong_key + retry prompt (retain booking)</text>
+  <text x="670" y="272" font-family="Inter, sans-serif" font-size="11" fill="#475569">• Do Not Call → Set customers.do_not_call = true, suppress calls</text>
+  <text x="670" y="296" font-family="Inter, sans-serif" font-size="11" fill="#475569">• Cancel (DTMF 2) → Decision Agent releases technician slot</text>
+
+  <line x1="930" y1="112" x2="930" y2="175" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Main Branch: Confirm / Reschedule -> Detail Agent -> RAG -> Decision Agent -->
+  <rect x="55" y="180" width="240" height="68" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="175" y="204" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#172B4D">Detail Agent (EN / HI)</text>
+  <text x="175" y="222" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569">Pydantic JSON + Safety + Ambiguity</text>
+  <text x="175" y="237" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">Confirm (1) / Reschedule (3 / Override)</text>
+
+  <line x1="850" y1="112" x2="850" y2="142" stroke="#475569" stroke-width="1.5"/>
+  <line x1="850" y1="142" x2="175" y2="142" stroke="#475569" stroke-width="1.5"/>
+  <line x1="175" y1="142" x2="175" y2="180" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="55" y="285" width="240" height="58" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="175" y="310" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#172B4D">RAG Lookup (LangChain)</text>
+  <text x="175" y="328" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">FAQ &amp; Demo Price List Retriever</text>
+
+  <line x1="175" y1="248" x2="175" y2="285" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="55" y="380" width="240" height="68" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="175" y="404" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#172B4D">Decision Agent</text>
+  <text x="175" y="422" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569">Availability Validation &amp; Escalation Rules</text>
+  <text x="175" y="437" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">Burning Smell | Unclear Time | Unknown Cost</text>
+
+  <line x1="175" y1="343" x2="175" y2="380" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Human Handoff Interrupt -->
+  <rect x="360" y="380" width="265" height="68" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.5"/>
+  <text x="492" y="404" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#B91C1C">Human Handoff (HITL Interrupt)</text>
+  <text x="492" y="422" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#172B4D">Save human_handoffs + LangGraph interrupt()</text>
+  <text x="492" y="437" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">Resumed via Command(resume=...)</text>
+
+  <line x1="295" y1="414" x2="360" y2="414" stroke="#B91C1C" stroke-width="1.5" marker-end="url(#arr-red)"/>
+
+  <!-- Schedule Update -->
+  <rect x="680" y="380" width="370" height="68" rx="6" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="865" y="404" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0F766E">Schedule Update (ACID Transaction)</text>
+  <text x="865" y="422" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#172B4D">UNIQUE(technician_id, service_date, slot_id)</text>
+  <text x="865" y="437" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#475569">Assign / Release Slot + Log booking_events</text>
+
+  <line x1="865" y1="320" x2="865" y2="380" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="625" y1="414" x2="680" y2="414" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="175" y1="448" x2="175" y2="480" stroke="#475569" stroke-width="1.5"/>
+  <line x1="175" y1="480" x2="865" y2="480" stroke="#475569" stroke-width="1.5"/>
+  <line x1="865" y1="480" x2="865" y2="448" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Persist Final & END -->
+  <rect x="680" y="510" width="370" height="58" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="865" y="535" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#172B4D">Persist Results (PostgreSQL + MongoDB)</text>
+  <text x="865" y="553" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#64748B">call_responses + call_transcripts + agent_decision_logs</text>
+
+  <line x1="865" y1="448" x2="865" y2="510" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="820" y="600" width="90" height="40" rx="20" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="865" y="625" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0F766E">END</text>
+  <line x1="865" y1="568" x2="865" y2="600" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+</svg>
+

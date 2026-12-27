@@ -1,0 +1,30 @@
+flowchart TD
+    START(["START"]) --> LoadBooking["Load Booking (PostgreSQL: visit, customer, slot)"]
+    LoadBooking --> CallingAgent["Calling Agent (DTMF 1/2/3/7, DNC, No Answer, Override)"]
+    CallingAgent --> SaveResp["Save Call Response (Increment call_attempts)"]
+    SaveResp --> RouteCall{"Conditional Routing (route_after_call)"}
+
+    RouteCall -->|"Confirm (DTMF 1)"| DetailAgent["Detail Agent (EN/HI Extraction + Safety + Ambiguity)"]
+    RouteCall -->|"Reschedule (DTMF 3 or 'not home' override)"| DetailAgent
+    RouteCall -->|"Cancel (DTMF 2)"| ReleaseSlot["Decision Agent: Release Slot"]
+    RouteCall -->|"No Answer"| NonDetailNoAns["Non-Detail Decision: Save no_answer (Preserve Slot)"]
+    RouteCall -->|"Invalid Key (e.g. 7)"| NonDetailWrong["Non-Detail Decision: Save wrong_key + Retry Prompt"]
+    RouteCall -->|"Do Not Call"| NonDetailDNC["Non-Detail Decision: Update customers.do_not_call = true"]
+
+    DetailAgent --> ValidateJSON["Validate Structured JSON (ExtractedCustomerDetails Pydantic)"]
+    ValidateJSON --> RAGLookup["RAG Lookup (FixoraKnowledgeRetriever: FAQ & Demo Price List)"]
+    RAGLookup --> DecisionAgent["Decision Agent (Safety, Ambiguity, RAG Escalation, Slot Availability)"]
+
+    ReleaseSlot --> ScheduleUpdate["Schedule Update (release_visit_slot)"]
+    NonDetailNoAns --> ScheduleUpdate
+    NonDetailWrong --> ScheduleUpdate
+    NonDetailDNC --> ScheduleUpdate
+
+    DecisionAgent --> RouteDecision{"Conditional Routing (route_after_decision)"}
+    RouteDecision -->|"Urgent Burning Smell / Unclear Time / Unknown Cost"| HandoffInterrupt["Human Handoff Interrupt (Save human_handoffs + LangGraph interrupt)"]
+    RouteDecision -->|"Valid Confirm / Open Reschedule / Full-Slot Alternatives"| ScheduleUpdate
+
+    HandoffInterrupt -->|"Admin Resume (Command resume)"| ScheduleUpdate
+    ScheduleUpdate --> PersistFinal["Save Results (PostgreSQL + MongoDB transcripts & decision_logs)"]
+    PersistFinal --> END_NODE(["END"])
+
