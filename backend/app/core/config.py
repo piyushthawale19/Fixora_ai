@@ -1,5 +1,6 @@
 from datetime import date, datetime, timedelta
 from functools import lru_cache
+import os
 from pathlib import Path
 from typing import List, Optional
 from zoneinfo import ZoneInfo
@@ -42,8 +43,8 @@ class Settings(BaseSettings):
     ALLOW_MEMORY_MONGO_FALLBACK: bool = True
 
     # CORS
-    CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000"
-    FRONTEND_URL: Optional[str] = None
+    CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000,https://fixora-ai-0569.vercel.app"
+    FRONTEND_URL: Optional[str] = "https://fixora-ai-0569.vercel.app"
     VERCEL_PREVIEW_ORIGIN_REGEX: Optional[str] = None
 
     # LLM & RAG
@@ -78,6 +79,8 @@ class Settings(BaseSettings):
     @property
     def effective_cookie_samesite(self) -> str:
         val = (self.COOKIE_SAMESITE or "lax").strip().lower()
+        if (os.environ.get("RENDER") or self.APP_ENV.lower() == "production") and val == "lax":
+            return "none"
         if val in ("lax", "strict", "none"):
             return val
         return "lax"
