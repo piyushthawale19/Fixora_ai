@@ -27,6 +27,7 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 480
     COOKIE_SECURE: bool = False
+    COOKIE_SAMESITE: str = "lax"  # Use "none" (with COOKIE_SECURE=true) for cross-site Vercel -> Render cookies
     COOKIE_NAME: str = "fixora_access_token"
 
     # Seed admin (only read by seed script, never exposed by API or frontend)
@@ -42,6 +43,8 @@ class Settings(BaseSettings):
 
     # CORS
     CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000"
+    FRONTEND_URL: Optional[str] = None
+    VERCEL_PREVIEW_ORIGIN_REGEX: Optional[str] = None
 
     # LLM & RAG
     LLM_PROVIDER: str = "mock"  # mock | ollama | openai
@@ -61,7 +64,28 @@ class Settings(BaseSettings):
 
     @property
     def cors_origin_list(self) -> List[str]:
-        return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]
+        origins: List[str] = []
+        for raw in self.CORS_ORIGINS.split(","):
+            cleaned = raw.strip().rstrip("/")
+            if cleaned and cleaned != "*" and cleaned not in origins:
+                origins.append(cleaned)
+        if self.FRONTEND_URL:
+            fe = self.FRONTEND_URL.strip().rstrip("/")
+            if fe and fe != "*" and fe not in origins:
+                origins.append(fe)
+        return origins
+
+    @property
+    def effective_cookie_samesite(self) -> str:
+        val = (self.COOKIE_SAMESITE or "lax").strip().lower()
+        if val in ("lax", "strict", "none"):
+            return val
+        return "lax"
+
+    @property
+    def effective_cookie_secure(self) -> bool:
+        # Browsers require Secure=True whenever SameSite=None
+        return bool(self.COOKIE_SECURE or self.effective_cookie_samesite == "none")
 
     def get_business_today(self) -> date:
         tz = ZoneInfo(self.APP_TIMEZONE)

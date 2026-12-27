@@ -49,3 +49,31 @@ def test_login_me_and_logout_invalidates_cookie(client, db_session):
     after = client.get("/api/v1/auth/me")
     assert after.status_code == 401
 
+
+def test_cors_preflight_and_wildcard_exclusion(client):
+    from app.core.config import Settings
+
+    s = Settings(
+        CORS_ORIGINS="*,http://localhost:3000",
+        FRONTEND_URL="https://fixora-demo.vercel.app/",
+        COOKIE_SAMESITE="none",
+        COOKIE_SECURE=False,
+    )
+    assert "*" not in s.cors_origin_list
+    assert "http://localhost:3000" in s.cors_origin_list
+    assert "https://fixora-demo.vercel.app" in s.cors_origin_list
+    assert s.effective_cookie_samesite == "none"
+    assert s.effective_cookie_secure is True
+
+    preflight = client.options(
+        "/api/v1/auth/login",
+        headers={
+            "Origin": "http://localhost:3000",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "Content-Type, Authorization",
+        },
+    )
+    assert preflight.status_code == 200
+    assert preflight.headers.get("access-control-allow-origin") == "http://localhost:3000"
+    assert preflight.headers.get("access-control-allow-credentials") == "true"
+
