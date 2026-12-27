@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: fixora_postgres
+    environment:
+      POSTGRES_USER: fixora
+      POSTGRES_PASSWORD: fixora_dev_password
+      POSTGRES_DB: fixora_ops
+    ports:
+      - "5432:5432"
+    volumes:
+      - fixora_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U fixora -d fixora_ops" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mongodb:
+    image: mongo:7
+    container_name: fixora_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - fixora_mongo_data:/data/db
+    healthcheck:
+      test: [ "CMD", "mongosh", "--eval", "db.adminCommand('ping')" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  fixora_pg_data:
+  fixora_mongo_data:
+

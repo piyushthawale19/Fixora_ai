@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Business Operating Hours",
+    "category": "faq",
+    "content": "Fixora repair technicians operate from 9:00 AM to 6:00 PM IST (Asia/Kolkata), Monday through Sunday across four standard 2-hour slots: 10:00-12:00, 12:00-14:00, 14:00-16:00, and 16:00-18:00.",
+    "is_demo_only": true
+  },
+  {
+    "title": "Appointment Confirmation Policy",
+    "category": "faq",
+    "content": "Appointment confirmation is required before technician dispatch. Unconfirmed or no-answer visits are held pending follow-up and are not automatically cancelled.",
+    "is_demo_only": true
+  },
+  {
+    "title": "Rescheduling & Cancellation Policy",
+    "category": "faq",
+    "content": "Customers can request rescheduling or cancellation at any time before technician dispatch. When a slot is released, eligible waiting-list customers are matched by area, appliance skill, and slot availability.",
+    "is_demo_only": true
+  },
+  {
+    "title": "Technician Area & Skill Assignment",
+    "category": "faq",
+    "content": "Technician visits are assigned strictly according to service area compatibility, supported appliance types, and real-time slot availability. No technician can hold two bookings in the same time slot.",
+    "is_demo_only": true
+  },
+  {
+    "title": "Spare Parts Billing Policy",
+    "category": "faq",
+    "content": "Spare-part charges are separate from labor charges and are quoted only after on-site technician inspection and diagnosis. Final repair estimates cannot be guaranteed over the phone prior to inspection.",
+    "is_demo_only": true
+  },
+  {
+    "title": "Demo Price List — Inspection Visit",
+    "category": "price_list",
+    "content": "Demo-only sample rate: Standard on-site inspection visit fee is ₹199. This covers initial appliance fault diagnosis.",
+    "is_demo_only": true
+  },
+  {
+    "title": "Demo Price List — Washing Machine Labor",
+    "category": "price_list",
+    "content": "Demo-only sample rate: Washing machine labor charges start from ₹399 (excluding spare parts, which are charged separately after diagnosis).",
+    "is_demo_only": true
+  },
+  {
+    "title": "Demo Price List — Refrigerator Labor",
+    "category": "price_list",
+    "content": "Demo-only sample rate: Refrigerator labor charges start from ₹499 (excluding spare parts, which are charged separately after diagnosis).",
+    "is_demo_only": true
+  },
+  {
+    "title": "Demo Price List — AC Labor",
+    "category": "price_list",
+    "content": "Demo-only sample rate: Air Conditioner (AC) labor charges start from ₹599 (excluding spare parts and gas refill, charged separately after diagnosis).",
+    "is_demo_only": true
+  },
+  {
+    "title": "Demo Price List — Spare Parts",
+    "category": "price_list",
+    "content": "Demo-only sample policy: Spare parts are charged separately after physical diagnosis by the technician. A human coordinator confirms exact repair estimates once the fault is identified.",
+    "is_demo_only": true
+  }
+]
