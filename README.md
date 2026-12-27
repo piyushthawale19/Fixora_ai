@@ -373,13 +373,4 @@ To capture live cloud traces in LangSmith:
 
 ---
 
-## 25. Three-Minute Demo Recording Checklist
-
-- **0:00–0:25**: Sign in on `/login`, introduce Fixora branding, and review the 10 backend KPIs + technician availability on `/`.
-- **0:25–0:55**: Open `/campaign`, click **Start Calling Campaign**, then open `/simulator` and demonstrate DTMF `7` (wrong key) and `1` + `"Actually, I will not be home"`.
-- **0:55–1:25**: Switch to `/details` (or Hindi preset in `/simulator`), submit a Hindi repair response, and inspect the extracted Pydantic JSON alongside the original transcript.
-- **1:25–1:55**: Open `/schedule` to show zero double-booked slots, then `/waiting-list` to allocate an open/released slot with compatibility verification.
-- **1:55–2:25**: Trigger `"burning smell"` or `"How much will the repair cost?"` in `/simulator`, then resolve and resume the paused case in `/agents`.
-- **2:25–2:45**: Open `/call-logs` and click **Inspect** to display the MongoDB transcript, extracted JSON, and decision log alongside the PostgreSQL schedule.
-- **2:45–3:00**: Show `/agents` (click **Run 8 Assignment Test Cases**), `/integration` architecture diagram, and LangSmith trace configuration.
-
+ 
