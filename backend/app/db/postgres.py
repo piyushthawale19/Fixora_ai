@@ -1,3 +1,5 @@
+import logging
+import os
 from typing import Generator
 
 from sqlalchemy import create_engine, event
@@ -6,12 +8,19 @@ from sqlalchemy.pool import StaticPool
 
 from app.core.config import get_settings
 
+logger = logging.getLogger("fixora.db")
+
 
 class Base(DeclarativeBase):
     pass
 
 
 def _build_engine(database_url: str):
+    if os.environ.get("RENDER") and "localhost:5432" in database_url:
+        logger.warning(
+            "DATABASE_URL is not configured on Render; falling back to sqlite:///./fixora_demo.db"
+        )
+        database_url = "sqlite:///./fixora_demo.db"
     if database_url.startswith("postgres://"):
         database_url = database_url.replace("postgres://", "postgresql://", 1)
     connect_args = {}
